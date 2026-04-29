@@ -1,0 +1,39 @@
+# Default Configuration for Hybrid Reasoning Model
+
+# Neural Encoder Configuration
+encoder_model: microsoft/MiniLM-L12-H384    # 110M parameters, efficient
+encoder_dim: 256                             # Projection dimension
+
+# Symbolic Reasoning Configuration
+max_inference_iterations: 10                 # Forward chaining iterations
+entity_threshold: 0.5                        # Minimum confidence for entities
+relation_threshold: 0.4                      # Minimum confidence for relations
+
+# Knowledge Graph Configuration
+kg_embedding_dim: 256                        # Embedding dimension
+max_path_depth: 3                            # Maximum path finding depth
+
+# Training Configuration
+learning_rate: 1e-4                          # Initial learning rate
+batch_size: 16                               # Batch size (optimized for 15GB GPU)
+num_epochs: 20                               # Number of training epochs
+warmup_steps: 500                            # Learning rate warmup
+
+# Optimization Configuration
+mixed_precision: true                        # Use FP16 for memory efficiency
+gradient_checkpoint: true                    # Trade compute for memory
+gradient_clip: 1.0                           # Gradient clipping value
+
+# Device Configuration
+device: cuda                                 # cuda or cpu
+
+# Data Configuration
+dataset_type: synthetic                      # synthetic, jsonl, or tsv
+num_samples: 5000                            # For synthetic data
+split_ratio: 0.8                             # Train/val split ratio
+
+# Checkpoint Configuration
+save_dir: ./checkpoints                      # Where to save checkpoints
+log_dir: ./logs                              # TensorBoard logs directory
+eval_steps: 100                              # Evaluation frequency
+save_steps: 500                              # Checkpoint save frequency
